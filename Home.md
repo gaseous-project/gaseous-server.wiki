@@ -1,1 +1,1 @@
-Welcome to the gaseous-server wiki!
+* [Installation](https://github.com/gaseous-project/gaseous-server/wiki/Installation)
