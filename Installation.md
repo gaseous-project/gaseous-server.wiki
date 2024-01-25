@@ -52,7 +52,7 @@ Dockerfile and docker-compose-build.yml files have been provided to make deploym
       * ```git checkout <branch or tag name>```
 4. Run steps 12 and 13 from the above Build guide
 
-# Deploy to Unraid
+# Deploy to Unraid (with thanks to https://github.com/Tom1243 for building this process)
 
 These steps describe a FRESH INSTALL. REMOVE ANY OLD CONTAINERS AND old APPDATA if you had any other attempts.
 
