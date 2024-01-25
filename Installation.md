@@ -1,5 +1,5 @@
-* Deploy with the prebuilt Docker image
-* Build and deploy a Docker image from source
-* Build and deploy from source
-  * Updating from source
-* Deploy to Unraid
+* [Deploy with the prebuilt Docker image](https://github.com/gaseous-project/gaseous-server/wiki/Deploy-with-the-prebuilt-Docker-image)
+* [Build and deploy a Docker image from source](https://github.com/gaseous-project/gaseous-server/wiki/Build-and-deploy-a-Docker-image-from-source)
+* [Build and deploy from source](https://github.com/gaseous-project/gaseous-server/wiki/Build-and-deploy-from-source)
+  * [Updating from source](https://github.com/gaseous-project/gaseous-server/wiki/Updating-from-source)
+* [Deploy to Unraid](https://github.com/gaseous-project/gaseous-server/wiki/Deploy-to-Unraid)
