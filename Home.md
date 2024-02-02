@@ -1,1 +1,0 @@
-* [Installation](https://github.com/gaseous-project/gaseous-server/wiki/Installation)
