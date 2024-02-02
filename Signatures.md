@@ -34,7 +34,7 @@ If there are other DAT's you'd like to see support for, please raise an issue wi
 
 ## Hasheous
 
-Hasheous is an open source project that provides an API that Gaseous can access to match a ROM hash to a game title. It also (at the time of writing) provides IGDB match information for hashes that have been submitted before. This can result in a much faster match when importing ROMs.
+Hasheous is an open source project that provides an API that Gaseous can access to match a ROM hash to a game title. It also (at the time of writing) provides IGDB match information for hashes that have been submitted before. This can result in a much faster match when importing ROMs. See: https://github.com/gaseous-project/hasheous
 
 There are two config.json options required to enable:
 * ``SignatureSource`` set to ``Hasheous``
