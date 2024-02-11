@@ -4,7 +4,7 @@
 
 Dockerfile and docker-compose.yml files have been provided to make deployment of the server as easy as possible.
 
-1. Download the docker-compose-{database}.yml file for the database type you would like to use.
+1. Download the docker-compose.yml file for the database type you would like to use.
 2. Open the docker-compose.yml file and edit the environment variables igdbclientid and igdbclientsecret to the values retrieved from your IGDB account. Other environment variables that can be configured can be found here: https://github.com/gaseous-project/gaseous-server/wiki/Configuration-File
 3. Run the command ```docker-compose up -d```
 4. Connect to the host on port 5198
