@@ -1,8 +1,8 @@
-# Docker
-
-## Prerequisites for all deployment types
+# Prerequisites for all deployment types
 
 * An IGDB API key. See https://github.com/gaseous-project/gaseous-server/wiki/Metadata for instructions on creating an API key.
+
+# Docker
 
 ## Deploy with the prebuilt Docker image
 
