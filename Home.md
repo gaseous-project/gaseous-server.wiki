@@ -14,4 +14,4 @@ The following projects are used by Gaseous
 * https://github.com/EmulatorJS/EmulatorJS
 
 # Discord Server
-[![Join our Discord server!](https://invite.casperiv.dev/?inviteCode=Nhu7wpT3k4&format=svg)](https://discord.gg/Nhu7wpT3k4)
+https://discord.gg/Nhu7wpT3k4
