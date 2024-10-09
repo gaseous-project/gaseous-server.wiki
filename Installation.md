@@ -148,4 +148,5 @@ These steps describe a FRESH INSTALL. REMOVE ANY OLD CONTAINERS AND old APPDATA 
 
 # Next Steps
 
-(Recommended) Import DAT files: https://github.com/gaseous-project/gaseous-server/wiki/Signatures
+* (Recommended) Import DAT files: https://github.com/gaseous-project/gaseous-server/wiki/Signatures
+* Start adding ROMs: https://github.com/gaseous-project/gaseous-server/wiki/Adding-ROMs
