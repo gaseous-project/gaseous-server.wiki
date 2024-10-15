@@ -39,3 +39,5 @@ The built in emulator supports the following platforms:
 * TurboGrafx-16/PC Engine
 * Turbografx-16/PC Engine CD
 * Virtual Boy
+
+*Note:* Some of the above systems require a BIOS/firmware file in order to execute. To provide your own BIOS files, please read https://github.com/gaseous-project/gaseous-server/wiki/BIOS-System-Firmware
