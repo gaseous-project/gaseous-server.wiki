@@ -8,6 +8,8 @@
 
 ### Deploy as separate containers (preferred)
 
+> Note: The container's internal data directory changed from `/root/.gaseous-server` to `/home/gaseous/.gaseous-server` in version 2. When upgrading, please update your `docker-compose.yml` volume mapping and rename/move any existing data directory before starting or upgrading.
+
 1. Create a new directory on your host named `gaseous`
 2. Enter `cd gaseous` to move into the `gaseous` directory
 3. Enter `nano docker-compose.yml` (or your favourite text editor) to create a new `docker-compose.yml` file
@@ -26,7 +28,7 @@ services:
     ports:
       - 5198:80
     volumes:
-      - gs:/root/.gaseous-server
+      - gs:/home/gaseous/.gaseous-server
     environment:
       - TZ=Australia/Sydney
       - dbhost=gsdb
