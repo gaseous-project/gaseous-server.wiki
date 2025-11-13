@@ -1,10 +1,14 @@
 Signatures are used to match a ROM to a game name using the hash of the ROM (MD5 or SHA1). Without access to a signature database, Gaseous will attempt to "guess" the game name from the file name.
 
+# Hasheous (introduced in v2.0)
+
+Hasheous is an open source project that provides an API that Gaseous can access to match a ROM hash to a game title. It also provides match information from multiple metadata sources (such as IGDB and TheGamesDB) for hashes that have been submitted before. This can result in a much faster match when importing ROMs. See: https://github.com/gaseous-project/hasheous
+
+There are two config.json options required to enable:
+* ``SignatureSource`` set to ``Hasheous``
+* ``HasheousHost`` set to a Hasheous server URL. The current project server is hosted at ``https://hasheous.org/``
+
 # Local Signatures
-
-This is the default method.
-
-Local signatures are also always checked if no other source (see below) is available, enabled, or able to provide a match.
 
 Currently supported DAT's:
 * TOSEC: https://www.tosecdev.org/downloads/category/56-2023-01-23
@@ -64,15 +68,3 @@ If there are other DAT's you'd like to see support for, please raise an issue wi
 2. Click the "Datfile" link for each platform to download
 3. For each Datfile downloaded, extract the contents (there should be only one .dat file inside)
 4. Copy the .dat file to `~/.gaseous-server/Data/Signatures/Redump/` directory
-
-# Other Signature Sources
-
-**Note:** This is still experimental.
-
-## Hasheous (removed in v1.7.3 and will return in v1.8.0)
-
-Hasheous is an open source project that provides an API that Gaseous can access to match a ROM hash to a game title. It also (at the time of writing) provides IGDB match information for hashes that have been submitted before. This can result in a much faster match when importing ROMs. See: https://github.com/gaseous-project/hasheous
-
-There are two config.json options required to enable:
-* ``SignatureSource`` set to ``Hasheous``
-* ``HasheousHost`` set to a Hasheous server URL. The current project server is hosted at ``https://hasheous.org/``
