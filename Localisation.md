@@ -103,7 +103,7 @@ The gaseous-server provides an extensible localisation (internationalisation) sy
 
 ## Locale File Overview
 
-Locale files are JSON documents located under `gaseous-server/Support/Localisation/`. Each file represents either a base language (e.g. `en.json`) or an overlay locale (e.g. `en-AU.json`). Overlay files can override or extend the base language.
+Locale files are JSON documents located under `gaseous-lib/Support/Localisation/`. Each file represents either a base language (e.g. `en.json`) or an overlay locale (e.g. `en-AU.json`). Overlay files can override or extend the base language.
 
 Example base file (`en.json`):
 ```json
