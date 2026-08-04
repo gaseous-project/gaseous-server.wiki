@@ -41,10 +41,12 @@ Nightly builds use:
 Behavior:
 
 1. Restore cached EmulatorJS assets in staging.
-2. Read cache metadata timestamp (`.cache-created-at-epoch`).
-3. Refresh only when cache age is at or above `ejs_cache_max_age_days`.
-4. Save the refreshed cache and archive staging output.
-5. Build both Docker variants from the same staged artifact.
+2. Compare cached submodule commit metadata (`.cache-submodule-commit`) with the current EmulatorJS gitlink commit in the repo.
+3. If the submodule commit changed, always refresh and replace the cache contents.
+4. Otherwise, read cache age metadata (`.cache-created-at-epoch`).
+5. Refresh when cache age is at or above `ejs_cache_max_age_days`.
+6. Save refreshed cache metadata and archive staging output.
+7. Build both Docker variants from the same staged artifact.
 
 This avoids downloading EmulatorJS twice in the matrix while still ensuring periodic refreshes.
 
