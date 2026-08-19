@@ -26,6 +26,30 @@ You may enable any combination. A user record is created automatically on first 
 
 Note: Provider-specific setup (e.g. creating client IDs/secrets) is not covered here.
 
+### OIDC callback URL
+
+Register this callback URL with the OIDC provider:
+
+```text
+https://<gaseous-server-host>/signin-oidc
+```
+
+Use the externally visible HTTPS scheme and host. If Gaseous Server is behind a reverse proxy, register the public URL, not the internal container URL.
+
+### Managing roles and age restrictions from OIDC
+
+Gaseous Server reads these optional claims from the OIDC ID token or UserInfo response on every OIDC login. The role claim can use the standard OIDC names shown below, so this works with Authentik, PocketID, Microsoft Entra ID, Keycloak, and other compatible providers:
+
+| Claim | Values | Effect |
+| ----- | ------ | ------ |
+| `role`, `roles`, `groups`, `gaseous_role` | `Player`, `Gamer`, or `Admin` | Synchronizes the local Gaseous role. Keycloak `realm_access.roles` and `resource_access.*.roles` are also supported. If omitted, a user with no local role receives `Player`. |
+| `gaseous_age_restriction` | `Child`, `Teen`, `Mature`, or `Adult` (or `1`-`4`) | Sets the user's maximum allowed game age group. |
+| `gaseous_include_unrated` | `true` or `false` | Controls whether unrated games are included. |
+
+When a recognized role claim is present, the three built-in roles are synchronized on each OIDC login, so the provider claim can remove a previous local role. Only issue `Admin` to trusted users. Claims with other values are ignored.
+
+OIDC does not define a standard age-restriction claim. To manage age restrictions, configure the provider to emit `gaseous_age_restriction` and, optionally, `gaseous_include_unrated` in the ID token or UserInfo response. These names are provider-neutral and can be added through claims, scopes, or property mappings supported by the selected provider.
+
 Configure these settings under the SocialAuthConfiguration section (or via environment variables):
 
 | Config Setting            | Env Var                | Description / Value |
