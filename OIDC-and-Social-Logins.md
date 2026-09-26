@@ -38,17 +38,24 @@ Use the externally visible HTTPS scheme and host. If Gaseous Server is behind a 
 
 ### Managing roles and age restrictions from OIDC
 
-Gaseous Server reads these optional claims from the OIDC ID token or UserInfo response on every OIDC login. The role claim can use the standard OIDC names shown below, so this works with Authentik, PocketID, Microsoft Entra ID, Keycloak, and other compatible providers:
+Gaseous Server reads role values from the OIDC ID token or UserInfo response on every OIDC login. Supported claim names include `role`, `roles`, `groups`, and `gaseous_role`; Keycloak `realm_access.roles` and `resource_access.*.roles` are also supported. Each value must combine the local role and age restriction in this format:
 
-| Claim | Values | Effect |
-| ----- | ------ | ------ |
-| `role`, `roles`, `groups`, `gaseous_role` | `Player`, `Gamer`, or `Admin` | Synchronizes the local Gaseous role. Keycloak `realm_access.roles` and `resource_access.*.roles` are also supported. If omitted, a user with no local role receives `Player`. |
-| `gaseous_age_restriction` | `Child`, `Teen`, `Mature`, or `Adult` (or `1`-`4`) | Sets the user's maximum allowed game age group. |
-| `gaseous_include_unrated` | `true` or `false` | Controls whether unrated games are included. |
+```text
+<role name>:<age restriction>[+]
+```
 
-When a recognized role claim is present, the three built-in roles are synchronized on each OIDC login, so the provider claim can remove a previous local role. Only issue `Admin` to trusted users. Claims with other values are ignored.
+Examples:
 
-OIDC does not define a standard age-restriction claim. To manage age restrictions, configure the provider to emit `gaseous_age_restriction` and, optionally, `gaseous_include_unrated` in the ID token or UserInfo response. These names are provider-neutral and can be added through claims, scopes, or property mappings supported by the selected provider.
+| Claim value | Effect |
+| ----------- | ------ |
+| `Player:Mature` | Assigns the `Player` role and sets the maximum age restriction to `Mature`. |
+| `Player:Mature+` | Same as above, and allows unrated games. |
+
+Role names are `Player`, `Gamer`, or `Admin`. Age restrictions are `Child`, `Teen`, `Mature`, or `Adult`. Values are case-insensitive. The optional `+` suffix on the age restriction enables unrated games. The former separate `gaseous_age_restriction` and `gaseous_include_unrated` claims are no longer used.
+
+On each OIDC login, a valid composite value synchronizes the local role and updates the user's age restriction and unrated-game preference. If multiple valid values are provided, `Admin` takes precedence over `Gamer`, which takes precedence over `Player`. Only issue `Admin` to trusted users. Values that do not match the format or supported names are ignored. If no valid value is provided, an existing built-in local role is left unchanged; a user with no built-in role receives `Player`. In that case, age settings are left unchanged.
+
+For Microsoft Entra ID, configure an app role or other OIDC role claim to emit the complete value, such as `Player:Mature+`; assigning a plain `Player` app role is not sufficient. Other compatible providers can emit the same value in any of the supported claim names.
 
 Configure these settings under the SocialAuthConfiguration section (or via environment variables):
 
