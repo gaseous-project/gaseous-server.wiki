@@ -60,6 +60,8 @@ volumes:
 7. Run the command ```docker-compose up -d```
 8. Connect to the host on port 5198
 
+To serve HTTPS directly from Gaseous-Server, mount the certificate files into the container and configure `httpscertificatepath`. See [HTTPS Configuration](HTTPS.md) for JSON and Docker Compose examples.
+
 ### Deploy the all in one container
 
 **Note:** This container contains a MariaDB instance built in and is intended for use on systems that do not easily allow multiple containers such as Unraid. It is not recommended that this image be used if you have the choice as the built in MariaDB instance is only updated when the image is published, which may be a security risk.

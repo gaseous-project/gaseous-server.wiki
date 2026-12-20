@@ -33,6 +33,26 @@ When Gaseous-Server is started for the first time, it creates a configuration fi
 
 See https://github.com/gaseous-project/gaseous-server/wiki/Metadata#igdb for information on configuring these attributes.
 
+### HttpsConfiguration
+| Attribute | Environment Variable | Default Value |
+| --------- | -------------------- | ------------- |
+| Port | httpsport | 5199 |
+| CertificatePath | httpscertificatepath | empty |
+| PrivateKeyPath | httpsprivatekeypath | null |
+| CertificatePassword | httpscertificatepassword | null |
+| ChainPath | httpschainpath | null |
+| RedirectHttp | httpsredirecthttp | false |
+
+When `CertificatePath` is empty, Gaseous-Server listens on HTTP only. To enable HTTPS, mount a certificate into the container or server host and set `CertificatePath`.
+
+* A `.pfx` or `.p12` certificate contains the private key and is enabled by setting `CertificatePath` (and, for an encrypted file, `CertificatePassword`). `PrivateKeyPath` is not required.
+* A PEM certificate is enabled with both `CertificatePath` for the certificate and `PrivateKeyPath` for the private key. `CertificatePassword` is only needed for an encrypted PEM private key.
+* `ChainPath` can point to a separate PEM certificate chain. The chain is optional.
+* `RedirectHttp` redirects HTTP requests to the configured HTTPS port when HTTPS is enabled.
+* The HTTPS port must be between 1 and 65535 and must not match the HTTP or local communication port.
+
+See [HTTPS Configuration](HTTPS.md) for PEM and PKCS#12 examples.
+
 ## Example config.json
 ```json
 {
@@ -52,6 +72,14 @@ See https://github.com/gaseous-project/gaseous-server/wiki/Metadata#igdb for inf
   "IGDBConfiguration": {
     "ClientId": "<clientid>",
     "Secret": "<secret>"
+  },
+  "HttpsConfiguration": {
+    "Port": 5199,
+    "CertificatePath": "/certs/certificate.pem",
+    "PrivateKeyPath": "/certs/private-key.pem",
+    "CertificatePassword": "",
+    "ChainPath": "/certs/chain.pem",
+    "RedirectHttp": true
   },
   "LoggingConfiguration": {
     "DebugLogging": false,

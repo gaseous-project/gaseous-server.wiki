@@ -7,6 +7,7 @@ The listing is based on the default docker-compose configuration provided here: 
 | External port | Internal port | Purpose |
 | ------------- | ------------- | ------- |
 | 5198          | 80            | Allow external HTTP connections to the server |
+| 5199          | 5199          | Optional HTTPS connections when [HTTPS is configured](HTTPS.md) |
 
 ## Outgoing
 

@@ -14,3 +14,6 @@ https://discord.gg/Nhu7wpT3k4
 
 # Build and Release
 * [Build behaviour and Docker CI refresh policy](Build-Behaviour.md)
+
+# Configuration
+* [HTTPS configuration](HTTPS.md)
