@@ -1,7 +1,3 @@
-# Prerequisites for all deployment types
-
-* An IGDB API key. See https://github.com/gaseous-project/gaseous-server/wiki/Metadata for instructions on creating an API key.
-
 # Installation
 
 ## Docker
@@ -34,8 +30,6 @@ services:
       - dbhost=gsdb
       - dbuser=root
       - dbpass=gaseous
-      - igdbclientid=<clientid>
-      - igdbclientsecret=<clientsecret>
   gsdb:
     container_name: gsdb
     image: mariadb
@@ -55,10 +49,10 @@ volumes:
   gs:
   gsdb:
 ```
-5. Edit the environment variables igdbclientid and igdbclientsecret to the values retrieved from your IGDB account (see: https://github.com/gaseous-project/gaseous-server/wiki/Metadata for details on creating your IGDB key). Other environment variables that can be configured can be found here: https://github.com/gaseous-project/gaseous-server/wiki/Configuration-File
-6. Save and close the file
-7. Run the command ```docker-compose up -d```
-8. Connect to the host on port 5198
+> A list of environment variables that be configured can be found here: https://github.com/gaseous-project/gaseous-server/wiki/Configuration-File
+5. Save and close the file
+6. Run the command ```docker-compose up -d```
+7. Connect to the host on port 5198
 
 To serve HTTPS directly from Gaseous-Server, mount the certificate files into the container and configure `httpscertificatepath`. See [HTTPS Configuration](HTTPS.md) for JSON and Docker Compose examples.
 
@@ -88,8 +82,6 @@ services:
       - TZ=Australia/Sydney
       - PUID=1000
       - PGID=1000
-      - igdbclientid=<clientid>
-      - igdbclientsecret=<clientsecret>
 networks:
   gaseous:
     driver: bridge
@@ -97,10 +89,10 @@ volumes:
   gs:
   gsdb:
 ```
-5. Edit the environment variables igdbclientid and igdbclientsecret to the values retrieved from your IGDB account (see: https://github.com/gaseous-project/gaseous-server/wiki/Metadata for details on creating your IGDB key). Other environment variables that can be configured can be found here: https://github.com/gaseous-project/gaseous-server/wiki/Configuration-File
-6. Save and close the file
-7. Run the command ```docker-compose up -d```
-8. Connect to the host on port 5198
+> A list of environment variables that be configured can be found here: https://github.com/gaseous-project/gaseous-server/wiki/Configuration-File
+5. Save and close the file
+6. Run the command ```docker-compose up -d```
+7. Connect to the host on port 5198
 
 ## Source
 
